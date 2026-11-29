@@ -24,7 +24,7 @@
 This repository provides the open-source reference implementation, bit-exact 325-byte wire codec (`SSYN`), girth-6 QC-LDPC + LEO Doppler physical-layer testbed, 24-to-240-satellite Walker-Delta and live NORAD/CelesTrak SpaceX Starlink WGS-84 SGP4 constellation simulators, and complete experimental logs accompanying our manuscript:
 
 > **SafeSync-Mesh: Risk-Bounded Semantic Synchronization and Idempotent ISL Relaying for Cooperative LEO Earth-Observation Constellations**  
-> Yonghao Wu (School of Computer Science, South China Normal University) and Wensheng Gan (College of Cyber Security, Jinan University; Corresponding Author)  
+> Yonghao Wu (School of Computer Science, South China Normal University), Jiayang Wu (School of Engineering, Westlake University), Wensheng Gan (College of Cyber Security, Jinan University; Corresponding Author), and Philip S. Yu (Department of Computer Science, University of Illinois Chicago)  
 > *Submitted to IEEE Transactions on Cognitive Communications and Networking (IEEE TCCN)* | [Supplementary Material (PDF, Figs. S1–S3 & Tables S1–S16)](docs/Supplementary_Material_IEEE_TCCN.pdf)
 
 We share this codebase in the hope that it may serve as a transparent and reproducible starting point for researchers working on spaceborne semantic communication, open-world Earth observation, and multi-hop LEO inter-satellite link (ISL) networking. Errors, edge cases, and suggestions for improvement are sincerely welcomed via GitHub Issues or Pull Requests.
@@ -226,7 +226,7 @@ If you find this repository or our wire-protocol verifier helpful in your resear
 
 ```bibtex
 @article{wu2026safesyncmesh,
-  author  = {Wu, Yonghao and Gan, Wensheng},
+  author  = {Wu, Yonghao and Wu, Jiayang and Gan, Wensheng and Yu, Philip S.},
   title   = {SafeSync-Mesh: Risk-Bounded Semantic Synchronization and Idempotent ISL Relaying for Cooperative LEO Earth-Observation Constellations},
   journal = {IEEE Transactions on Cognitive Communications and Networking (under review)},
   year    = {2026},
