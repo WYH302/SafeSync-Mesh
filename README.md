@@ -24,7 +24,8 @@
 This repository provides the open-source reference implementation, bit-exact 325-byte wire codec (`SSYN`), girth-6 QC-LDPC + LEO Doppler physical-layer testbed, 24-to-240-satellite Walker-Delta and live NORAD/CelesTrak SpaceX Starlink WGS-84 SGP4 constellation simulators, and complete experimental logs accompanying our manuscript:
 
 > **SafeSync-Mesh: Risk-Bounded Semantic Synchronization and Idempotent ISL Relaying for Cooperative LEO Earth-Observation Constellations**  
-> Yonghao Wu, School of Electronic Science and Engineering (School of Microelectronics), South China Normal University
+> Yonghao Wu (School of Computer Science, South China Normal University) and Wensheng Gan (College of Cyber Security, Jinan University; Corresponding Author)  
+> *Submitted to IEEE Transactions on Cognitive Communications and Networking (IEEE TCCN)* | [Supplementary Material (PDF, Figs. S1–S3 & Tables S1–S16)](docs/Supplementary_Material_IEEE_TCCN.pdf)
 
 We share this codebase in the hope that it may serve as a transparent and reproducible starting point for researchers working on spaceborne semantic communication, open-world Earth observation, and multi-hop LEO inter-satellite link (ISL) networking. Errors, edge cases, and suggestions for improvement are sincerely welcomed via GitHub Issues or Pull Requests.
 
@@ -40,8 +41,8 @@ Multi-pass optical Earth-observation (EO) constellations repeatedly image largel
 
 **SafeSync-Mesh** models cooperative multi-satellite EO dissemination as a provenance-certified orbital epistemic state machine:
 
-- **Pillar I — Self-Aligning Bottleneck State Codec (`ABSC`)**: Pairs a `32×32` discrete bottleneck vector-quantized grid (`K=512` default or compact `64 KB` SRAM `K=128` mode) with a wire-only 2D depthwise-separable refinement head, zero-oracle 2-byte onboard 2D FFT sub-cell pre-alignment (`-40.5%` rate under `16 px` true RGB shifts), onboard RGB whiteness–saturation cloud gating (`-44.9 pp` cloud waste), 16-context 2D causal binary arithmetic spatial masks (`550.1 bits`, `-38.0%` vs. `zlib`), and 2D spatio-temporal conditional prefix coding inside self-verifying `325-byte` CRC32 frames (`4,595×` smaller than raw PNGs and `26,440×` smaller than 5-skip FP16 tensors on SpaceNet 7).
-- **Pillar II — Conformal Epistemic Safety Valve (`CESV`)**: Orthogonally decouples closed-set marginal utility $g_k$ from 2-fold out-of-sample isotonic-conformal calibrated collapse risk $p_k$ driven by geometric prior contradiction ($q_{t-1,k}^{\mathrm{loc}} \cdot c_k$), enforcing a finite-sample unknown-omission bound (**Proposition 1**), compact `4×4` super-block safety metadata (`35.8 bits`, `-65.0%` overhead), and cross-layer girth-6 QC-LDPC unequal error protection (UEP).
+- **Pillar I — Self-Aligning Bottleneck State Codec (`ABSC`)**: Pairs a `32×32` discrete bottleneck vector-quantized grid (`K=512` default or compact `64 KB` SRAM `K=128` mode) with a wire-only 2D depthwise-separable refinement head, blind 2-byte onboard 2D FFT sub-cell pre-alignment (`-40.5%` rate under `16 px` true RGB shifts), onboard RGB whiteness–saturation cloud gating (`-44.9 pp` cloud waste), 16-context 2D causal binary arithmetic spatial masks (`550.1 bits`, `-38.0%` vs. `zlib`), and 2D spatio-temporal conditional prefix coding inside self-verifying `325-byte` CRC32 frames (`4,595×` smaller than raw PNGs and `26,440×` smaller than 5-skip FP16 tensors on SpaceNet 7).
+- **Pillar II — Calibrated Epistemic Safety Valve (`CESV`)**: Orthogonally decouples closed-set marginal utility $g_k$ from 2-fold out-of-sample isotonic upper-envelope calibrated collapse risk $p_k$ driven by geometric prior contradiction ($q_{t-1,k}^{\mathrm{loc}} \cdot c_k$), enforcing a conditional unknown-omission bound (**Proposition 1**), compact `4×4` super-block safety metadata (`35.8 bits`, `-65.0%` overhead), and cross-layer girth-6 QC-LDPC unequal error protection (UEP).
 - **Pillar III — Provenance-Idempotent Mesh Sync (`PIMS`)**: Embeds linearly scalable Recipient Knowledge Sketches (`RKS`, `m=32–256 bit` two-hash sliding Bloom filter + `16-bit` prior digest + `16-bit` freshness) and persistent `32-bit` `root_id` tags into packet headers so regenerative ISL relays suppress echoes in $\mathcal{O}(1)$ (`0.18 ms/packet`, zero neural decoding) and consumers fuse multi-path deliveries strictly idempotently ($\Delta q_{\mathrm{infl}} = 0$, **Propositions 2 & 3**).
 
 ---
@@ -56,8 +57,8 @@ Multi-pass optical Earth-observation (EO) constellations repeatedly image largel
 
 面向低轨敏捷对地观测（EO）卫星与 Starlink 式星间激光链路（ISL）协同应急响应场景，现有方法在多跳动态星座下同时面临**多尺度跳连特征膨胀与轨道偏移/云层干扰**、**闭集先验幻觉（Closed-Set Prior Hallucination）**、以及**多径回声风暴与先验版本漂移**三大耦合死结。**SafeSync-Mesh** 将多星协同分发抽象为**带溯源认证的在轨认知状态机**，由三大有机支柱协同求解：
 
-- **支柱 I — 自对齐瓶颈状态编解码（ABSC）**：以 `32×32` 瓶颈层离散向量量化（默认 `K=512`，紧凑 `64 KB` SRAM 模式 `K=128`）配合纯线级 2D 深度可分离精修头，内置零先知 2 字节星上 2D FFT 亚网格预对齐与 RGB 云层门控，并通过 16 上下文二维因果二元算术空间掩码（较 `zlib` 省 `38.0%`）与二维时空条件前缀编码，将单帧更新压缩至严格自校验的 `325 字节` CRC32 数据帧（较原始 PNG 缩小 `4,595×`，在 SpaceNet 7 上较 5-Skip FP16 缩小 `26,440×`）。
-- **支柱 II — 共形认知安全阀（CESV）**：利用形态无关的“先验建筑矛盾（$q_{t-1,k}^{\mathrm{loc}}\cdot c_k$）”将常规效用 $g_k$ 与 2 折样本外保序-共形校准塌陷风险 $p_k$ 正交解耦，给出有限样本未知漏检上界（**Proposition 1**）、`4×4` 超块安全元数据（压缩 `65.0%` 至 `35.8 bits`）以及跨层 Girth-6 QC-LDPC 不等错误保护（UEP）。
+- **支柱 I — 自对齐瓶颈状态编解码（ABSC）**：以 `32×32` 瓶颈层离散向量量化（默认 `K=512`，紧凑 `64 KB` SRAM 模式 `K=128`）配合纯线级 2D 深度可分离精修头，内置盲测 2 字节星上 2D FFT 亚网格预对齐与 RGB 云层门控，并通过 16 上下文二维因果二元算术空间掩码（较 `zlib` 省 `38.0%`）与二维时空条件前缀编码，将单帧更新压缩至严格自校验的 `325 字节` CRC32 数据帧（较原始 PNG 缩小 `4,595×`，在 SpaceNet 7 上较 5-Skip FP16 缩小 `26,440×`）。
+- **支柱 II — 校准认知安全阀（CESV）**：利用形态无关的“先验建筑矛盾（$q_{t-1,k}^{\mathrm{loc}}\cdot c_k$）”将常规效用 $g_k$ 与 2 折样本外保序上包络校准塌陷风险 $p_k$ 正交解耦，给出条件未知漏检上界（**Proposition 1**）、`4×4` 超块安全元数据（压缩 `65.0%` 至 `35.8 bits`）以及跨层 Girth-6 QC-LDPC 不等错误保护（UEP）。
 - **支柱 III — 溯源幂等网格同步（PIMS）**：在包头中嵌入可线性扩展的接收端知识草图（`RKS`，含 `m=32–256 bit` 滑动布隆过滤器与 `16-bit` 先验版本摘要）与持久化 `root_id`，使再生式激光中继星无需神经网络解码即可在线速 $\mathcal{O}(1)$（`0.18 ms/包`）丢弃重复回声，并确保接收端多路径融合严格幂等（$\Delta q_{\mathrm{infl}} = 0$，**Propositions 2 & 3**）。
 
 ---
@@ -78,9 +79,9 @@ All single-hop methods share identical frozen ChangeOS Swin-T features, identica
 | Change-Only differential | 3-Seed OW | 2.61 ± 0.00 | 67.19 ± 0.20 | 62.82 ± 0.24 | 44.38 ± 0.00 | 6.41% |
 | Stateful utility-only (w/o CESV) | 3-Seed OW | 2.61 ± 0.00 | 68.58 ± 0.25 | 63.15 ± 0.42 | 37.56 ± 0.89 | 2.56% |
 | TWIST-inspired | 3-Seed OW | 2.61 ± 0.00 | 68.64 ± 0.47 | 62.46 ± 0.46 | 37.90 ± 1.63 | 4.27% |
-| **SafeSync-Mesh (Cell v1, `K=512`)** | **3-Seed OW** | **2.60 ± 0.00** | **72.32 ± 0.24** | **70.36 ± 0.78** | **13.95 ± 4.88** | **0.00%** |
-| **SafeSync-Mesh (`4×4` SB v2, `K=512`)** | **3-Seed OW** | **2.60 ± 0.00** | **73.48 ± 0.27** | **71.93 ± 0.88** | **9.49 ± 4.58** | **0.00%** |
-| **SafeSync-Mesh (`4×4` SB v2, `K=128`, `64 KB`)** | **3-Seed OW** | **2.59 ± 0.00** | **74.10 ± 0.07** | **73.68 ± 0.22** | **1.68 ± 0.27** | **0.00%** |
+| **SafeSync-Mesh (Cell, `K=512`)** | **3-Seed OW** | **2.60 ± 0.00** | **72.32 ± 0.24** | **70.36 ± 0.78** | **13.95 ± 4.88** | **0.00%** |
+| **SafeSync-Mesh (`4×4` SB, `K=512`)** | **3-Seed OW** | **2.60 ± 0.00** | **73.48 ± 0.27** | **71.93 ± 0.88** | **9.49 ± 4.58** | **0.00%** |
+| **SafeSync-Mesh (`4×4` SB, `K=128`, `64 KB`)** | **3-Seed OW** | **2.59 ± 0.00** | **74.10 ± 0.07** | **73.68 ± 0.22** | **1.68 ± 0.27** | **0.00%** |
 | **SafeSync-Mesh (Calibrated, 440 pairs)** | **5-Fold CV** | **2.59** | **72.79 ± 1.54** | **70.49 ± 1.13** | **5.99 ± 4.31** ($p<0.001$) | **0.62%** (`0.00%` on 4/5 folds) |
 
 <p align="center">
@@ -193,8 +194,10 @@ We share five honest lessons learned and dead-ends encountered while building Sa
 
 ```text
 SafeSync-Mesh/
-├── assets/                                   # All 9 unified pure-black Arial + Okabe-Ito figures (Fig. 1–Fig. 9 PNG)
-├── results/                                  # Verified 3-seed, 5-fold CV, 933-scene xBD, SegFormer-B4, 240-sat SGP4 & QC-LDPC JSONs
+├── assets/                                   # All 9 full-width publication figures (Main Figs. 1–6 & Supp. Figs. S1–S3)
+├── docs/
+│   └── Supplementary_Material_IEEE_TCCN.pdf  # Archival Supplementary Material (Figs. S1–S3 & Tables S1–S16)
+├── results/                                  # Verified 3-seed, 5-fold CV, 933-scene xBD, SegFormer-B4, 240-sat SGP4, Prop. 1 & QC-LDPC JSONs
 ├── safesync/                                 # Core wire codec, training, CV, PHY, SGP4, constellation & figure scripts
 │   ├── safesync_wire.py                      # 128-bit 'SSYN' header, 2D-Arith mask, ver=1/2 S_safe, prefix/range & CRC32
 │   ├── run_safesync_experiments.py           # 3-seed open-world training, Equal-Codec controls & SpaceNet 7
@@ -223,9 +226,9 @@ If you find this repository or our wire-protocol verifier helpful in your resear
 
 ```bibtex
 @article{wu2026safesyncmesh,
-  author  = {Wu, Yonghao},
+  author  = {Wu, Yonghao and Gan, Wensheng},
   title   = {SafeSync-Mesh: Risk-Bounded Semantic Synchronization and Idempotent ISL Relaying for Cooperative LEO Earth-Observation Constellations},
-  journal = {IEEE Transactions (under review)},
+  journal = {IEEE Transactions on Cognitive Communications and Networking (under review)},
   year    = {2026},
   url     = {https://github.com/WYH302/SafeSync-Mesh}
 }
